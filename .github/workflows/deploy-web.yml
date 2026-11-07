@@ -39,5 +39,7 @@ jobs:
       - name: wrangler deploy
         run: npx wrangler deploy
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Eigener Deploy-Token (Vorlage "Edit Cloudflare Workers"); der alte
+          # CLOUDFLARE_API_TOKEN der Pipeline darf nur D1 und reicht nicht zum Deployen.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
