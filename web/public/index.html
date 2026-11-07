@@ -8,6 +8,16 @@
 <link rel="manifest" href="/manifest.json" />
 <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 <meta name="theme-color" content="#0B0B0B" />
+<link rel="canonical" href="https://newsspur.de/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NEWSSPUR" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:title" content="NEWSSPUR – Kein Blatt vor dem Mund" />
+<meta property="og:description" content="Nachrichten aus Deutschland, Türkiye und Nahost. Jede Meldung aus mehreren unabhängigen Quellen, dazu Bundestag und Wochenrückblick." />
+<meta property="og:url" content="https://newsspur.de/" />
+<meta property="og:image" content="https://newsspur.de/icons/icon-512.png" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"NEWSSPUR","url":"https://newsspur.de/","logo":"https://newsspur.de/icons/icon-512.png","slogan":"Kein Blatt vor dem Mund"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
@@ -1576,6 +1586,9 @@
     }
     await xLaden;
     renderFeed(startBtn.dataset.tab);
+    // Deep-Link von /meldung/:id ("Zur App") oder geteilten Links: #m=<id>
+    const deepLink = location.hash.match(/^#m=([A-Za-z0-9_-]{1,64})$/);
+    if (deepLink) openDetail(deepLink[1]);
   }
 
   function urlBase64ZuUint8Array(base64) {

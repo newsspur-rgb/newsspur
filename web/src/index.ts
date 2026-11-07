@@ -4,6 +4,7 @@ import { bundestagAntwort, weitblickAntwort } from './bundestagWeitblick.js';
 import { bundestagSucheAntwort } from './bundestagSuche.js';
 import { gdeltUmwegAntwort } from './gdeltUmweg.js';
 import { konflikteAntwort, xStimmenAntwort } from './xStimmen.js';
+import { meldungSeite, sitemapAntwort } from './seo.js';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -210,6 +211,19 @@ export default {
     const reelMatch = url.pathname.match(/^\/reel\/(.+)\.mp4$/);
     if (reelMatch) {
       return reelAntwort(env, reelMatch[1]);
+    }
+    if (url.pathname === '/sitemap.xml') {
+      return sitemapAntwort(env.DB);
+    }
+    const meldungMatch = url.pathname.match(/^\/meldung\/([^/]+)\/?$/);
+    if (meldungMatch) {
+      let id: string;
+      try {
+        id = decodeURIComponent(meldungMatch[1]);
+      } catch {
+        id = ''; // kaputte %-Kodierung -> wie unbekannte Meldung behandeln (404)
+      }
+      return meldungSeite(env.DB, id);
     }
     return env.ASSETS.fetch(request);
   },
