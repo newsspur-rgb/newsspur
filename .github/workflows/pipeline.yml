@@ -29,5 +29,8 @@ jobs:
           # Secrets bleiben in GitHub hinterlegt, hier nur auskommentiert zum schnellen Reaktivieren.
           # INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           # INSTAGRAM_BUSINESS_ACCOUNT_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
+          # Reel-Stimme (Microsoft Azure Neural, "Conrad"); wird erst mit Instagram zusammen aktiv.
+          # AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          # AZURE_SPEECH_REGION: germanywestcentral
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

@@ -21,6 +21,7 @@ import { erstelleWebPushClient } from './push/webPushClient.js';
 import { abosFuerThema } from './push/auswahl.js';
 import type { PushAbo } from './push/types.js';
 import { reelErzeugen } from './reel/reelErstellen.js';
+import { ttsAusUmgebung } from './reel/tts.js';
 import { erstelleR2ReelSpeicher } from './reel/reelSpeicher.js';
 import { erstelleD1ReelTagStore } from './reel/reelTagStore.js';
 import { sollReelWerden } from './reel/auswahl.js';
@@ -93,15 +94,15 @@ function erstelleReelPoster(geminiClient: GeminiClient): ReelPoster | undefined 
     CLOUDFLARE_API_TOKEN,
     INSTAGRAM_ACCESS_TOKEN,
     INSTAGRAM_BUSINESS_ACCOUNT_ID,
-    PIPER_MODEL_PFAD,
   } = process.env;
+  const tts = ttsAusUmgebung();
   if (
     !CLOUDFLARE_ACCOUNT_ID ||
     !CLOUDFLARE_D1_DATABASE_ID ||
     !CLOUDFLARE_API_TOKEN ||
     !INSTAGRAM_ACCESS_TOKEN ||
     !INSTAGRAM_BUSINESS_ACCOUNT_ID ||
-    !PIPER_MODEL_PFAD
+    !tts
   ) {
     console.log('Reel-Erzeugung: uebersprungen (keine Zugangsdaten/Stimme gefunden)');
     return undefined;
@@ -117,7 +118,7 @@ function erstelleReelPoster(geminiClient: GeminiClient): ReelPoster | undefined 
     if (!sollReelWerden(zusammenfassung.wichtigkeit, bereitsGesendet)) return;
 
     console.log(`Reel-Erzeugung: erstelle Reel fuer "${zusammenfassung.schlagzeile}"`);
-    const videoPfad = await reelErzeugen(zusammenfassung, PIPER_MODEL_PFAD);
+    const videoPfad = await reelErzeugen(zusammenfassung, tts);
     await reelSpeicher.speichern(`${thema.id}.mp4`, videoPfad);
     await reelTagStore.markieren(heute, thema.id);
 

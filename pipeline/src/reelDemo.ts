@@ -1,8 +1,10 @@
 import { reelErzeugen } from './reel/reelErstellen.js';
+import { ttsAusUmgebung } from './reel/tts.js';
 import type { ThemenZusammenfassung } from './types.js';
 
 // Erzeugt ein Beispiel-Reel aus einer festen Test-Zusammenfassung, zum manuellen Anschauen.
-// Aufruf: PIPER_MODEL_PFAD=/pfad/zu/de_DE-thorsten-high.onnx npm run pipeline:reel-test
+// Aufruf: AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=germanywestcentral npm run pipeline:reel-test
+//    oder: PIPER_MODEL_PFAD=/pfad/zu/de_DE-thorsten-high.onnx npm run pipeline:reel-test
 
 const beispiel: ThemenZusammenfassung = {
   themaId: 'demo',
@@ -18,13 +20,13 @@ const beispiel: ThemenZusammenfassung = {
 };
 
 async function main(): Promise<void> {
-  const modelPfad = process.env.PIPER_MODEL_PFAD;
-  if (!modelPfad) {
-    console.error('PIPER_MODEL_PFAD fehlt (Pfad zur .onnx-Stimme).');
+  const tts = ttsAusUmgebung();
+  if (!tts) {
+    console.error('Keine Stimme konfiguriert: AZURE_SPEECH_KEY + AZURE_SPEECH_REGION oder PIPER_MODEL_PFAD setzen.');
     process.exit(1);
   }
   console.log('Erzeuge Beispiel-Reel ...');
-  const pfad = await reelErzeugen(beispiel, modelPfad, process.cwd());
+  const pfad = await reelErzeugen(beispiel, tts, process.cwd());
   console.log('Fertig:', pfad);
 }
 
