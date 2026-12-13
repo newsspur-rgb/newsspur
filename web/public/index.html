@@ -105,6 +105,12 @@
     .app { width: 100vw; height: 100dvh; border: 0; box-shadow: none; }
   }
 
+  /* iOS zoomt bei Eingabefeldern unter 16px hinein und nicht wieder heraus */
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  @media (pointer: coarse) {
+    .such-input, .wb-select { font-size: 16px; }
+  }
+
   /* ---------- masthead / bar ---------- */
   .bar { flex: none; background: var(--paper); border-bottom: 3px solid var(--line); z-index: 5; }
   .bar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 12px; }
