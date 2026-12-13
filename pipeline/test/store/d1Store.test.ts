@@ -15,6 +15,15 @@ function fetchMitAntwort(ergebnis: unknown[]) {
 }
 
 describe('D1ThemenStore', () => {
+  it('loescht Themen, die aelter als der Stichtag sind', async () => {
+    const fetchImpl = fetchMitAntwort([]);
+    const store = new D1ThemenStore('acc', 'db', 'token', fetchImpl);
+    await store.aeltereLoeschen('2026-01-01T00:00:00Z');
+    const body = JSON.parse((fetchImpl as any).mock.calls[0][1].body);
+    expect(body.sql).toBe('DELETE FROM themen WHERE aktualisiert < ?');
+    expect(body.params).toEqual(['2026-01-01T00:00:00Z']);
+  });
+
   it('speichert ein Thema per INSERT-Aufruf mit den richtigen Werten', async () => {
     const fetchImpl = fetchMitAntwort([]);
     const store = new D1ThemenStore('acc', 'db', 'token', fetchImpl);
@@ -53,7 +62,7 @@ describe('D1ThemenStore', () => {
   });
 
   it('wirft einen Fehler bei fehlerhafter HTTP-Antwort', async () => {
-    const fetchImpl = vi.fn(async () => ({ ok: false, status: 500 })) as unknown as typeof fetch;
+    const fetchImpl = vi.fn(async () => ({ ok: false, status: 500, text: async () => 'kaputt' })) as unknown as typeof fetch;
     const store = new D1ThemenStore('acc', 'db', 'token', fetchImpl);
     await expect(store.alle()).rejects.toThrow('500');
   });

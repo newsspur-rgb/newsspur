@@ -15,4 +15,8 @@ export class SpeicherThemenStore implements ThemenStore {
   async neuereAls(zeitstempel: string): Promise<VerarbeitetesThema[]> {
     return [...this.eintraege.values()].filter((v) => v.thema.aktualisiert >= zeitstempel);
   }
+
+  async aeltereLoeschen(zeitstempel: string): Promise<void> {
+    for (const [id, v] of this.eintraege) if (v.thema.aktualisiert < zeitstempel) this.eintraege.delete(id);
+  }
 }

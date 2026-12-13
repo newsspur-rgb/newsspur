@@ -26,7 +26,7 @@ export class D1ThemenStore implements ThemenStore {
       body: JSON.stringify({ sql, params }),
     });
     if (!antwort.ok) {
-      throw new Error(`D1-Abfrage antwortete mit Status ${antwort.status}`);
+      throw new Error(`D1-Abfrage antwortete mit Status ${antwort.status}: ${(await antwort.text()).slice(0, 300)}`);
     }
     const daten = (await antwort.json()) as D1QueryErgebnis<T>;
     if (!daten.success) {
@@ -54,5 +54,9 @@ export class D1ThemenStore implements ThemenStore {
       [zeitstempel],
     );
     return zeilen.map((z) => JSON.parse(z.daten) as VerarbeitetesThema);
+  }
+
+  async aeltereLoeschen(zeitstempel: string): Promise<void> {
+    await this.abfragen('DELETE FROM themen WHERE aktualisiert < ?', [zeitstempel]);
   }
 }

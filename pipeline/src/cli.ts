@@ -172,6 +172,8 @@ async function main(): Promise<void> {
 
   const store = erstelleStore();
   const vorLauf = new Date().toISOString();
+  // Vor dem Lauf aufraeumen, damit volle D1 nicht das Speichern blockiert
+  await store.aeltereLoeschen(new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString());
   const geminiClient = erstelleGeminiClient(apiKey);
   // SOCIAL_POST_LIMIT=1 fuer den ersten echten Lauf - postet nur die wichtigste Meldung statt
   // gleich alle. Ohne die Variable (Normalbetrieb): unveraendert jede Meldung sofort.
